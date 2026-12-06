@@ -4,21 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hari S</title>
-<link rel="preload" href="fonts/NeueMontreal-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&display=swap" rel="stylesheet">
 <style>
-  @font-face {
-    font-family: "Neue Montreal";
-    src: url("fonts/NeueMontreal-Regular.otf") format("opentype");
-    font-weight: 400;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Neue Montreal";
-    src: url("fonts/NeueMontreal-Medium.otf") format("opentype");
-    font-weight: 500;
-    font-display: swap;
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body { height: 100%; min-height: 100svh; background: #fff; }
@@ -26,42 +15,20 @@
   body {
     display: grid;
     place-items: center;
-    font-family: "Neue Montreal", Helvetica, Arial, sans-serif;
-    color: #111;
+    font-family: "Geist", Helvetica, Arial, sans-serif;
+    color: #000;
   }
 
-  /* Mask: the word rises up from its baseline */
-  .hello {
-    overflow: hidden;
-    font-size: clamp(28px, 3.2vw, 44px);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .hello span {
-    display: block;
-    transform: translateY(105%);
-  }
-  .ready .hello span {
-    transform: translateY(0);
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hello span { transform: none; }
+  h1 {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1;
   }
 </style>
 </head>
 <body>
 
-<h1 class="hello"><span>hello</span></h1>
+<h1>hi</h1>
 
-<script>
-  // Start the rise once the font is in, so it never swaps mid-move
-  const go = () => setTimeout(() => document.body.classList.add('ready'), 200);
-  (document.fonts && document.fonts.load)
-    ? document.fonts.load('500 1em "Neue Montreal"').then(go, go)
-    : go();
-</script>
 </body>
 </html>
