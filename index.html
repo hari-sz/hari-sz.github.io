@@ -28,136 +28,40 @@
     place-items: center;
     font-family: "Neue Montreal", Helvetica, Arial, sans-serif;
     color: #111;
-    overflow: hidden;
   }
 
+  /* Mask: the word rises up from its baseline */
   .hello {
-    position: relative;
+    overflow: hidden;
     font-size: clamp(28px, 3.2vw, 44px);
     font-weight: 500;
     letter-spacing: -0.03em;
-    line-height: 1;
-    user-select: none;
+    line-height: 1.15;
   }
-
-  /* Invisible copy that sets the size of the box */
-  .hello .sizer { visibility: hidden; display: block; }
-
-  /* Glitch layers stacked on top of the sizer */
-  .hello .layer {
-    position: absolute;
-    inset: 0;
+  .hello span {
     display: block;
-    white-space: nowrap;
-    will-change: transform, clip-path;
+    transform: translateY(105%);
   }
-  .hello .red  { color: #ff2a3d; mix-blend-mode: multiply; }
-  .hello .cyan { color: #00d4ff; mix-blend-mode: multiply; }
-  .hello .ink  { color: #111; }
-
-  .hello.pending .layer { opacity: 0; }
+  .ready .hello span {
+    transform: translateY(0);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .hello .red, .hello .cyan { display: none; }
+    .hello span { transform: none; }
   }
 </style>
 </head>
 <body>
 
-<h1 class="hello pending" aria-label="hello">
-  <span class="sizer" aria-hidden="true">hello</span>
-</h1>
+<h1 class="hello"><span>hello</span></h1>
 
 <script>
-(function () {
-  const el = document.querySelector('.hello');
-  const TEXT = 'hello';
-  const SLICES = 7;          // horizontal bands per layer
-  const DURATION = 1400;     // ms of glitch before it settles
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Build: per colour layer, a stack of slice copies
-  const kinds = ['red', 'cyan', 'ink'];
-  const slices = {};
-  kinds.forEach(kind => {
-    slices[kind] = [];
-    for (let i = 0; i < SLICES; i++) {
-      const s = document.createElement('span');
-      s.className = 'layer ' + kind;
-      s.setAttribute('aria-hidden', 'true');
-      s.textContent = TEXT;
-      const top = (i / SLICES) * 100;
-      const bottom = 100 - ((i + 1) / SLICES) * 100;
-      s.dataset.top = top;
-      s.dataset.bottom = bottom;
-      s.style.clipPath = `inset(${top}% -20% ${bottom}% -20%)`;
-      el.appendChild(s);
-      slices[kind].push(s);
-    }
-  });
-
-  const rand = (a, b) => a + Math.random() * (b - a);
-
-  function settle() {
-    kinds.forEach(kind => slices[kind].forEach(s => {
-      s.style.transform = 'none';
-      s.style.opacity = kind === 'ink' ? 1 : 0;
-      s.style.clipPath = `inset(${s.dataset.top}% -20% ${s.dataset.bottom}% -20%)`;
-    }));
-  }
-
-  function start() {
-    el.classList.remove('pending');
-    if (reduce) { settle(); return; }
-
-    const t0 = performance.now();
-    let lastStep = 0;
-
-    function frame(now) {
-      const t = now - t0;
-      if (t >= DURATION) { settle(); return; }
-
-      // Step at ~24fps so the glitch feels choppy, not smooth
-      if (now - lastStep > 42) {
-        lastStep = now;
-        const p = t / DURATION;              // 0 to 1
-        const energy = Math.pow(1 - p, 1.6); // strong at first, dying out
-        const em = parseFloat(getComputedStyle(el).fontSize);
-
-        // Early on the word flickers in and out
-        const visible = p > 0.18 || Math.random() > 0.45;
-
-        kinds.forEach(kind => {
-          const split = kind === 'red' ? -1 : kind === 'cyan' ? 1 : 0;
-          slices[kind].forEach(s => {
-            const jumpy = Math.random() < 0.55 * energy;
-            const dx = (jumpy ? rand(-0.35, 0.35) : 0) * em * energy
-                     + split * rand(0.02, 0.09) * em * energy;
-            const dy = split * rand(-0.02, 0.02) * em * energy;
-            // Bands occasionally grow or shrink so the cut lines move
-            const wob = jumpy ? rand(-6, 6) * energy : 0;
-            const top = Math.max(0, +s.dataset.top + wob);
-            const bottom = Math.max(0, +s.dataset.bottom - wob);
-            s.style.clipPath = `inset(${top}% -20% ${bottom}% -20%)`;
-            s.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-            const show = visible && !(kind !== 'ink' && Math.random() > energy + 0.2);
-            s.style.opacity = show ? 1 : 0;
-          });
-        });
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  // Wait for the font so the first frame is already in Neue Montreal
-  const go = () => setTimeout(start, 250);
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('500 1em "Neue Montreal"').then(go, go);
-  } else {
-    go();
-  }
-})();
+  // Start the rise once the font is in, so it never swaps mid-move
+  const go = () => setTimeout(() => document.body.classList.add('ready'), 200);
+  (document.fonts && document.fonts.load)
+    ? document.fonts.load('500 1em "Neue Montreal"').then(go, go)
+    : go();
 </script>
 </body>
 </html>
