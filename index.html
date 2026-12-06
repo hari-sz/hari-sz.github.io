@@ -117,6 +117,12 @@
      "i’m hari" and "product marketer"; right edge on "hari" */
   /* "this is my portfolio": right of the photo with a 120px gap,
      vertically centred on it */
+  /* Phone: under the bull with a 48px gap, left edge on "product marketer" */
+  .mobile #folio {
+    left: var(--hi-left, -164px);
+    top: 376px;
+    transform: none;
+  }
   #folio {
     left: 271px;
     top: 0;
@@ -254,12 +260,20 @@
 
   // Scale the whole composition down on small screens
   let scale = 1;
+  // Narrow screens (phones) stack "this is my ..." under the bull
+  // instead of sliding everything left to put it beside the photo
+  let mobile = false;
   function fit() {
-    scale = Math.min(1, window.innerWidth / 560, window.innerHeight / 640);
+    mobile = window.innerWidth < 900;
+    document.body.classList.toggle('mobile', mobile);
+    scale = mobile
+      ? Math.min(1, window.innerWidth / 420, window.innerHeight / 720)
+      : Math.min(1, window.innerWidth / 560, window.innerHeight / 640);
     stage.style.setProperty('--s', scale);
   }
   fit();
   window.addEventListener('resize', fit);
+  window.addEventListener('resize', () => render()); // re-place for the new layout
 
   // Left edge of "hi" where it lands, in stage units (centre = 0)
   function alignColumn() {
@@ -360,14 +374,18 @@
     // 4. the bull fades in and the group re-centres around it
     const b = ease(span(p, 0.72, 0.90));
     stage.style.setProperty('--bull', b.toFixed(3));
-    const lift = -39 * ease(span(p, 0.00, 0.35)) - 60 * b;
-    stage.style.setProperty('--lift', lift.toFixed(1) + 'px');
+    let lift = -39 * ease(span(p, 0.00, 0.35)) - 60 * b;
 
     // 5. everything slides left so the photo and the new line sit centred
     //    together, and "this is my portfolio" types in on the right
     const q = reduce ? (window.scrollY > SCRUB ? 1 : 0) : clamp((window.scrollY - SCRUB) / SCRUB2);
-    const shift = -((120 + folioW) / 2) * ease(span(q, 0, 0.55));
+    const slide = ease(span(q, 0, 0.55));
+    // Desktop: slide left. Phone: no slide; lift more instead, so the group
+    // from "hi" down to the stacked words (-131px to +484px) stays centred
+    const shift = mobile ? 0 : -((120 + folioW) / 2) * slide;
+    if (mobile) lift -= 78 * slide;
     stage.style.setProperty('--shift-x', shift.toFixed(1) + 'px');
+    stage.style.setProperty('--lift', lift.toFixed(1) + 'px');
     const n = Math.round(span(q, 0.35, 1) * FOLIO.length);
     $('lead').textContent = FOLIO.slice(0, Math.min(n, LEAD.length));
     $('w1').textContent = FOLIO.slice(LEAD.length, n);
@@ -378,7 +396,8 @@
     // 7. both step down again and "diary??" drops in on top,
     //    leaving diary?? / resume / portfolio stacked
     const t = reduce ? 1 : ease(clamp((y - SCRUB - SCRUB2 - SCRUB3) / SCRUB4));
-    const D = 30; // one line: 24px text + 6px gap, same as the other lines
+    // one line: 24px text + 6px gap like the other lines; roomier on phones for tapping
+    const D = mobile ? 42 : 30;
     const move = (el, dy, o) => { el.style.transform = `translateY(${dy.toFixed(1)}px)`; el.style.opacity = o.toFixed(3); };
     move($('w1'), D * r + D * t, 1);
     move($('w2'), -D * (1 - r) + D * t, r);
@@ -397,7 +416,8 @@
     // The three words become buttons once the box is fully in
     const live = g > 0.98;
     $('folio').classList.toggle('live', live);
-    $('hint-label').textContent = live ? 'HOVER BETWEEN OPTIONS' : 'SCROLL';
+    const touch = window.matchMedia('(hover: none)').matches;
+    $('hint-label').textContent = live ? (touch ? 'TAP BETWEEN OPTIONS' : 'HOVER BETWEEN OPTIONS') : 'SCROLL';
     $('ico-scroll').style.display = live ? 'none' : 'block';
     $('ico-hover').style.display = live ? 'block' : 'none';
     ['w1', 'w2', 'w3'].forEach(id => live ? $(id).setAttribute('tabindex', '0') : $(id).removeAttribute('tabindex'));
