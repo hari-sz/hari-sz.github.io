@@ -3,214 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hari S: Product marketing work</title>
-<meta name="description" content="Hari S, product marketer in B2B SaaS. Selected work across SEO, AI search, launches and the systems behind them.">
+<title>Hari S</title>
+<link rel="preload" href="fonts/NeueMontreal-Medium.otf" as="font" type="font/otf" crossorigin>
 <style>
-  @font-face { font-family: "Geist Pixel"; src: url("fonts/geist-pixel-square.woff2") format("woff2"); font-display: swap; }
-  @font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-
-  :root { --ink: #111; --body: #3a3a3a; --muted: #6b6b6b; --line: #dcdcdc; --dark: #111; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #fff; }
-  body {
-    font-family: "Raleway", sans-serif;
-    font-variant-numeric: lining-nums;
-    font-feature-settings: "lnum" 1;
-    color: var(--ink); background: #fff; line-height: 1.55;
+  @font-face {
+    font-family: "Neue Montreal";
+    src: url("fonts/NeueMontreal-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-display: swap;
   }
-  a { color: inherit; }
-  .px { font-family: "Geist Pixel", monospace; font-weight: 400; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  @font-face {
+    font-family: "Neue Montreal";
+    src: url("fonts/NeueMontreal-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-display: swap;
+  }
 
-  /* Hero */
-  .hero { background: var(--dark); color: #fff; }
-  .hero .wrap { min-height: min(88vh, 760px); display: flex; flex-direction: column; justify-content: space-between; padding-top: 32px; padding-bottom: 56px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #9a9a9a; }
-  .topbar nav { display: flex; gap: 24px; }
-  .topbar a { text-decoration: none; color: #cfcfcf; }
-  .topbar a:hover { color: #fff; }
-  .hero h1 { font-size: clamp(40px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.5px; max-width: 14ch; margin-top: 72px; }
-  .hero .lede { font-size: 19px; color: #b8b8b8; max-width: 580px; margin-top: 28px; }
-  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 44px; font-size: 15px; }
-  .hero .meta a { color: #fff; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .hero .meta span { color: #8a8a8a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Section heads */
-  section { padding: 112px 0 0; }
-  .k { font-family: "Geist Pixel", monospace; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
-  h2 { font-family: "Geist Pixel", monospace; font-weight: 400; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.05; }
+  html, body { height: 100%; min-height: 100svh; background: #fff; }
 
-  /* Work */
-  .work { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding: 72px 0; border-bottom: 1px solid var(--line); }
-  .work:last-child { border-bottom: 0; }
-  .work.flip .text { order: 2; }
-  .num { font-family: "Geist Pixel", monospace; font-size: 15px; color: var(--muted); }
-  .work h3 { font-family: "Geist Pixel", monospace; font-weight: 400; font-size: 32px; line-height: 1.1; margin: 10px 0 14px; }
-  .work p { font-size: 16px; color: var(--body); }
-  .result { margin-top: 22px; padding-top: 16px; border-top: 2px solid var(--ink); }
-  .result .k { margin-bottom: 6px; }
-  .result p { color: var(--ink); font-weight: 500; }
-  .live { display: inline-block; margin-top: 20px; font-size: 15px; text-underline-offset: 4px; }
-  .shot { display: block; border-radius: 10px; overflow: hidden; border: 1px solid #e4e4e4; box-shadow: 0 24px 48px -24px rgba(0,0,0,.25); transition: transform .3s ease; }
-  .shot:hover { transform: translateY(-4px); }
-  .shot img { display: block; width: 100%; height: auto; }
+  body {
+    display: grid;
+    place-items: center;
+    font-family: "Neue Montreal", Helvetica, Arial, sans-serif;
+    color: #111;
+    overflow: hidden;
+  }
 
-  /* Scope band */
-  .band { background: var(--dark); color: #fff; margin-top: 112px; padding: 104px 0; }
-  .band .k { color: #8a8a8a; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 56px; }
-  .col h4 { font-family: "Geist Pixel", monospace; font-weight: 400; font-size: 20px; padding-bottom: 12px; border-bottom: 1px solid #333; margin-bottom: 18px; }
-  .col dl dt { font-weight: 600; font-size: 16px; color: #fff; }
-  .col dl dd { font-size: 15px; color: #b0b0b0; margin: 4px 0 20px; }
+  .hello {
+    position: relative;
+    font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    user-select: none;
+  }
 
-  /* Experience */
-  table { width: 100%; border-collapse: collapse; margin-top: 40px; }
-  th { font-family: "Geist Pixel", monospace; font-weight: 400; font-size: 14px; color: var(--muted); text-align: left; padding: 0 16px 10px 0; border-bottom: 2px solid var(--ink); }
-  td { font-size: 16px; color: var(--body); padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  td:first-child { color: var(--ink); font-weight: 600; width: 45%; }
-  td.when { color: var(--muted); text-align: right; white-space: nowrap; }
-  tr:last-child td { border-bottom: 0; }
+  /* Invisible copy that sets the size of the box */
+  .hello .sizer { visibility: hidden; display: block; }
 
-  .end { padding: 120px 0 104px; }
-  .end h2 { max-width: 16ch; }
-  .end .meta { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 32px; font-size: 17px; }
-  .end a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  /* Glitch layers stacked on top of the sizer */
+  .hello .layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    white-space: nowrap;
+    will-change: transform, clip-path;
+  }
+  .hello .red  { color: #ff2a3d; mix-blend-mode: multiply; }
+  .hello .cyan { color: #00d4ff; mix-blend-mode: multiply; }
+  .hello .ink  { color: #111; }
 
-  @media (max-width: 820px) {
-    .wrap { padding: 0 20px; }
-    .hero .wrap { min-height: auto; padding-bottom: 48px; }
-    .hero h1 { margin-top: 56px; }
-    .hero .lede { font-size: 17px; }
-    .topbar nav { display: none; }
-    section { padding-top: 80px; }
-    .work { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
-    .work.flip .text { order: 0; }
-    .work h3 { font-size: 26px; }
-    .band { margin-top: 80px; padding: 72px 0; }
-    .cols { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
-    td.when { display: none; }
-    .end { padding: 88px 0 72px; }
+  .hello.pending .layer { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hello .red, .hello .cyan { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="topbar">
-      <span class="px">Hari S</span>
-      <nav><a href="#work">Work</a><a href="#scope">What I do</a><a href="#experience">Experience</a></nav>
-    </div>
-    <div>
-      <h1 class="px">I build the systems behind the marketing.</h1>
-      <p class="lede">Product marketer in B2B SaaS, across positioning, launches, SEO and AI search. I find out what is true about the product and the market, ship the pages and systems myself, then check whether they moved pipeline.</p>
-      <div class="meta">
-        <span>Product Marketing, CultureMonkey</span>
-        <a href="https://linkedin.com/in/harisrinivas28">LinkedIn</a>
-        <a href="mailto:hari.srinivas28@gmail.com">Email</a>
-        <a href="https://github.com/hari-sz">GitHub</a>
-      </div>
-    </div>
-  </div>
-</header>
+<h1 class="hello pending" aria-label="hello">
+  <span class="sizer" aria-hidden="true">hello</span>
+</h1>
 
-<main>
-  <section id="work">
-    <div class="wrap">
-      <div class="k">Portfolio</div>
-      <h2>Select work</h2>
+<script>
+(function () {
+  const el = document.querySelector('.hello');
+  const TEXT = 'hello';
+  const SLICES = 7;          // horizontal bands per layer
+  const DURATION = 1400;     // ms of glitch before it settles
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      <div class="work">
-        <div class="text">
-          <div class="num">01</div>
-          <h3>Manufacturing content cluster</h3>
-          <p>A hub and 11 pages for manufacturing HR buyers, written around the questions real buyers ask on sales calls.</p>
-          <div class="result"><div class="k">What it achieved</div><p>Within a month, AI answers to manufacturing buyer questions named CultureMonkey far more often, well ahead of a control set of questions.</p></div>
-          <a class="live" href="https://www.culturemonkey.io/industries/manufacturing/">View the live page</a>
-        </div>
-        <a class="shot" href="https://www.culturemonkey.io/industries/manufacturing/"><img src="img/manufacturing.jpg" alt="CultureMonkey manufacturing page" width="1440" height="900" loading="lazy"></a>
-      </div>
+  // Build: per colour layer, a stack of slice copies
+  const kinds = ['red', 'cyan', 'ink'];
+  const slices = {};
+  kinds.forEach(kind => {
+    slices[kind] = [];
+    for (let i = 0; i < SLICES; i++) {
+      const s = document.createElement('span');
+      s.className = 'layer ' + kind;
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = TEXT;
+      const top = (i / SLICES) * 100;
+      const bottom = 100 - ((i + 1) / SLICES) * 100;
+      s.dataset.top = top;
+      s.dataset.bottom = bottom;
+      s.style.clipPath = `inset(${top}% -20% ${bottom}% -20%)`;
+      el.appendChild(s);
+      slices[kind].push(s);
+    }
+  });
 
-      <div class="work flip">
-        <div class="text">
-          <div class="num">02</div>
-          <h3>Demo-booking page rebuild</h3>
-          <p>Rewrote and rebuilt the page every sales conversation starts from: proof, objections and the form flow.</p>
-          <div class="result"><div class="k">What it achieved</div><p>Booked meetings rose clearly, measured over matched weeks before and after the rebuild.</p></div>
-          <a class="live" href="https://www.culturemonkey.io/book-a-demo/">View the live page</a>
-        </div>
-        <a class="shot" href="https://www.culturemonkey.io/book-a-demo/"><img src="img/book-a-demo.jpg" alt="CultureMonkey book a demo page" width="1440" height="900" loading="lazy"></a>
-      </div>
+  const rand = (a, b) => a + Math.random() * (b - a);
 
-      <div class="work">
-        <div class="text">
-          <div class="num">03</div>
-          <h3>Speak Up launch</h3>
-          <p>An anonymous reporting and whistleblowing module: positioning, a pillar and supporting pages, a comparison page, launch film and support collateral, shipped end to end.</p>
-          <div class="result"><div class="k">What it achieved</div><p>Launched across the site, product updates, video, social and support material on the same day. Search and intent data cut the planned cluster from 14 pages to the 10 worth building.</p></div>
-          <a class="live" href="https://www.culturemonkey.io/anonymous-reporting-software/">View the live page</a>
-        </div>
-        <a class="shot" href="https://www.culturemonkey.io/anonymous-reporting-software/"><img src="img/speak-up.jpg" alt="CultureMonkey anonymous reporting page" width="1440" height="900" loading="lazy"></a>
-      </div>
-    </div>
-  </section>
+  function settle() {
+    kinds.forEach(kind => slices[kind].forEach(s => {
+      s.style.transform = 'none';
+      s.style.opacity = kind === 'ink' ? 1 : 0;
+      s.style.clipPath = `inset(${s.dataset.top}% -20% ${s.dataset.bottom}% -20%)`;
+    }));
+  }
 
-  <div class="band" id="scope">
-    <div class="wrap">
-      <div class="k">Scope</div>
-      <h2>What I do</h2>
-      <div class="cols">
-        <div class="col">
-          <h4>Product marketing</h4>
-          <dl>
-            <dt>Positioning and launches</dt><dd>Competitive teardowns and sales-call analysis to find the framing buyers respond to, then the launch: narrative, pages, film and sales deck.</dd>
-            <dt>Buyer and market research</dt><dd>Personas and targeting tested against real lead and deal data. New product bets researched for leadership, from build-or-not calls to prototypes.</dd>
-          </dl>
-        </div>
-        <div class="col">
-          <h4>Growth</h4>
-          <dl>
-            <dt>Website and SEO</dt><dd>Product, comparison, migration and pillar pages, shipped directly in the site's codebase with structured data.</dd>
-            <dt>AI search</dt><dd>How often AI answers name and cite us against competitors, the gaps closed, and regressions caught before they cost leads.</dd>
-          </dl>
-        </div>
-        <div class="col">
-          <h4>Systems</h4>
-          <dl>
-            <dt>Measurement</dt><dd>CRM and funnel reporting, attribution fixes, and a before-and-after impact ledger for every launch against a site-wide control.</dd>
-            <dt>Sales enablement</dt><dd>Per-call demo kits posted to Slack, and a feed of the pages each prospect read before booking.</dd>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </div>
+  function start() {
+    el.classList.remove('pending');
+    if (reduce) { settle(); return; }
 
-  <section id="experience">
-    <div class="wrap">
-      <div class="k">Background</div>
-      <h2>Experience</h2>
-      <table>
-        <thead><tr><th>Where</th><th>Role</th><th></th></tr></thead>
-        <tbody>
-          <tr><td>CultureMonkey, HR Tech SaaS</td><td>Product Marketing Associate</td><td class="when">2024 to present</td></tr>
-          <tr><td>Fingerprints Creative</td><td>Brand Marketer</td><td class="when">2023 to 2024</td></tr>
-          <tr><td>NIT Tiruchirappalli</td><td>Bachelor of Architecture</td><td class="when">2018 to 2023</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    const t0 = performance.now();
+    let lastStep = 0;
 
-  <div class="end">
-    <div class="wrap">
-      <div class="k">Contact</div>
-      <h2>Building something that needs to be found?</h2>
-      <div class="meta">
-        <a href="mailto:hari.srinivas28@gmail.com">hari.srinivas28@gmail.com</a>
-        <a href="https://linkedin.com/in/harisrinivas28">LinkedIn</a>
-      </div>
-    </div>
-  </div>
-</main>
+    function frame(now) {
+      const t = now - t0;
+      if (t >= DURATION) { settle(); return; }
 
+      // Step at ~24fps so the glitch feels choppy, not smooth
+      if (now - lastStep > 42) {
+        lastStep = now;
+        const p = t / DURATION;              // 0 to 1
+        const energy = Math.pow(1 - p, 1.6); // strong at first, dying out
+        const em = parseFloat(getComputedStyle(el).fontSize);
+
+        // Early on the word flickers in and out
+        const visible = p > 0.18 || Math.random() > 0.45;
+
+        kinds.forEach(kind => {
+          const split = kind === 'red' ? -1 : kind === 'cyan' ? 1 : 0;
+          slices[kind].forEach(s => {
+            const jumpy = Math.random() < 0.55 * energy;
+            const dx = (jumpy ? rand(-0.35, 0.35) : 0) * em * energy
+                     + split * rand(0.02, 0.09) * em * energy;
+            const dy = split * rand(-0.02, 0.02) * em * energy;
+            // Bands occasionally grow or shrink so the cut lines move
+            const wob = jumpy ? rand(-6, 6) * energy : 0;
+            const top = Math.max(0, +s.dataset.top + wob);
+            const bottom = Math.max(0, +s.dataset.bottom - wob);
+            s.style.clipPath = `inset(${top}% -20% ${bottom}% -20%)`;
+            s.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+            const show = visible && !(kind !== 'ink' && Math.random() > energy + 0.2);
+            s.style.opacity = show ? 1 : 0;
+          });
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Wait for the font so the first frame is already in Neue Montreal
+  const go = () => setTimeout(start, 250);
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('500 1em "Neue Montreal"').then(go, go);
+  } else {
+    go();
+  }
+})();
+</script>
 </body>
 </html>
